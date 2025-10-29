@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do Dashboard — HTML/CSS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-photo"></div>
+
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="profile-oval">
+          <img src="https://i.pravatar.cc/150?img=3" alt="Profile Picture" />
+        </div>
+        <div class="profile-info">
+          <h4>John Doe</h4>
+          <div class="email">john.doe@email.com</div>
+        </div>
+        <nav class="nav">
+          <a href="#" class="nav-item active" data-target="dashboard"><i class="fa-solid fa-list-check"></i> Dashboard</a>
+          <a href="#" class="nav-item" data-target="tasks"><i class="fa-solid fa-clipboard-list"></i> Tasks</a>
+          <a href="#" class="nav-item" data-target="calendar"><i class="fa-solid fa-calendar-days"></i> Calendar</a>
+          <a href="#" class="nav-item" data-target="team"><i class="fa-solid fa-user-group"></i> Team</a>
+          <a href="#" class="nav-item" data-target="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+      </div>
+      <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </aside>
+    <label for="menu-toggle" class="overlay"></label>
+
+    <!-- Top Header (Hamburger + Brand) -->
+    <header class="mobile-header">
+      <label for="menu-toggle" class="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+      <div class="brand">To-Do <span>App</span></div>
+    </header>
+
+    <!-- Main dashboard white card -->
+    <main class="dashboard-card">
+      <!-- header inside card -->
+      <div id="dashboard" class="page-section active">
+
+        <header class="card-header">
+          <div class="brand">To-Do <span>App</span></div>
+  
+          <div class="search-row">
+            <input class="search" placeholder="Search your task here..." />
+            <button class="search-btn">🔍</button>
+          </div>
+  
+          <div class="header-actions">
+            <button class="icon-btn" title="notifications">🔔</button>
+            <button class="icon-btn" title="calendar">📅</button>
+            <div class="date">Monday <span>20/10/2025</span></div>
+          </div>
+        </header>
+  
+        <!-- welcome row -->
+        <section class="welcome-row">
+          <h1>Welcome back, John Doe <span class="wave">👋</span></h1>
+  
+          <div class="people-invite">
+            <div class="people">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=200&h=200&fit=crop" alt="">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop" alt="">
+              <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?w=200&h=200&fit=crop" alt="">
+            </div>
+            <button class="invite">+ Invite</button>
+          </div>
+        </section>
+  
+        <!-- main content grid inside card -->
+        <section class="card-body">
+          <!-- left column - To-Do list -->
+          <div class="col todo-col">
+            <div class="col-header">
+              <h3>To-Do</h3>
+              <button class="add" id="addDashboardTask">+ Add task</button>
+            </div>
+
+            <div id="dashboardTaskContainer" class="task-list">
+              <!-- Your existing static tasks can stay here if you want -->
+            </div>
+          </div>
+  
+          <!-- right column (stacked) -->
+          <div class="col right-col">
+            <!-- top: task status -->
+            <div class="status-card">
+              <h3>Task Status</h3>
+              <div class="status-grid">
+                <div class="status-item">
+                  <div class="ring" style="--p:84; --c:#19a974;"><span>84%</span></div>
+                  <p class="label">Completed</p>
+                </div>
+                <div class="status-item">
+                  <div class="ring" style="--p:46; --c:#2d8cff;"><span>46%</span></div>
+                  <p class="label">In Progress</p>
+                </div>
+                <div class="status-item">
+                  <div class="ring" style="--p:13; --c:#ff6b6b;"><span>13%</span></div>
+                  <p class="label">Not Started</p>
+                </div>
+              </div>
+            </div>
+  
+            <!-- bottom: completed tasks -->
+            <div class="completed-card">
+              <h3>Completed Tasks</h3>
+              <div id="completedTaskContainer" class="completedTask"></div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+      <!-- ========== TASKS SECTION ========== -->
+      <section id="tasks" class="page-section">
+        <div class="task-container">
+          <div class="task-header">
+            <h2>My Tasks</h2>
+            <div class="task-input">
+              <input type="text" id="newTaskInput" placeholder="Add a new task..." />
+              <button id="addTaskBtn">Add</button>
+            </div>
+          </div>
+
+          <ul id="taskList" class="task-list">
+            <!-- Tasks will be added here dynamically -->
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" />
+              <span class="task-text">Finish client project design</span>
+              <span class="task-tag high">High</span>
+              <button class="delete-btn">✖</button>
+            </li>
+            <li class="task-item">
+              <input type="checkbox" class="task-checkbox" />
+              <span class="task-text">Prepare portfolio updates</span>
+              <span class="task-tag medium">Medium</span>
+              <button class="delete-btn">✖</button>
+            </li>
+          </ul>
+        </div>
+      </section>
+        
+      <section id="calendar" class="page-section">
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <button id="prevMonth" class="cal-btn">◀</button>
+            <h2 id="monthYear"></h2>
+            <button id="nextMonth" class="cal-btn">▶</button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="day-name">Sun</div>
+            <div class="day-name">Mon</div>
+            <div class="day-name">Tue</div>
+            <div class="day-name">Wed</div>
+            <div class="day-name">Thu</div>
+            <div class="day-name">Fri</div>
+            <div class="day-name">Sat</div>
+            <div id="daysContainer" class="days"></div>
+          </div>
+
+          <div class="event-section">
+            <h3 id="selectedDateTitle">Select a date</h3>
+            <ul id="eventList"></ul>
+            <div class="add-event">
+              <input type="text" id="eventInput" placeholder="Add new event..." />
+              <button id="addEventBtn">Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- ========== TEAM SECTION ========== -->
+      <section id="team" class="page-section">
+        <h2>Our Team</h2>
+        <div class="team-grid">
+          <div class="member">
+            <img src="https://i.pravatar.cc/150?img=5" alt="">
+            <h4>Michael Scott</h4>
+            <p>Project Manager</p>
+          </div>
+          <div class="member">
+            <img src="https://i.pravatar.cc/150?img=6" alt="">
+            <h4>Pam Beesly</h4>
+            <p>Designer</p>
+          </div>
+          <div class="member">
+            <img src="https://i.pravatar.cc/150?img=7" alt="">
+            <h4>Jim Halpert</h4>
+            <p>Developer</p>
+          </div>
+          <div class="member">
+            <img src="https://i.pravatar.cc/150?img=8" alt="">
+            <h4>Dwight Schrute</h4>
+            <p>QA Lead</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SETTINGS SECTION ========== -->
+      <section id="settings" class="page-section">
+        <h2>Settings</h2>
+        <div class="settings-options">
+          <div class="setting-item">
+            <label>Notification Sound</label>
+            <select>
+              <option>Chime</option>
+              <option>Beep</option>
+              <option>Pop</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- 🧾 Task Modal -->
+  <div id="taskModal" class="task-modal hidden">
+    <div class="task-modal-content">
+      <h3>Add New Task</h3>
+
+      <input type="text" id="modalTitle" placeholder="Task Title" />
+      <textarea id="modalDesc" placeholder="Task Description"></textarea>
+
+      <select id="modalPriority">
+        <option value="Low">Low</option>
+        <option value="Moderate">Moderate</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+      </select>
+
+      <select id="modalStatus">
+        <option value="Not Started">Not Started</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <!-- 🖼️ Image Upload -->
+      <label for="modalImage">Task Image:</label>
+      <input type="file" id="modalImage" accept="image/*" />
+
+      <div class="modal-buttons">
+        <button id="saveTaskBtn">Save Task</button>
+        <button id="closeTaskModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
